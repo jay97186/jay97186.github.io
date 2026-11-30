@@ -286,12 +286,14 @@
       <!-- RFSoC research : embedded -->
       <article class="project compact reveal" data-tracks="emb">
         <div class="badges"><span class="b-emb">Embedded</span><span class="b-now">Ongoing research</span></div>
-        <p class="meta">NUS research project · Aug 2026 – present · AMD ZCU111 RFSoC</p>
+        <p class="meta">NUS research project · Aug 2026 – present · AMD ZCU111 and RFSoC 4x2</p>
         <h3>RFSoC Clock Synchronization and Frequency Compensation</h3>
         <ul class="points">
           <li>Measuring relative clock drift and communication latency between a ZCU111 and a PC over Ethernet.</li>
           <li>Comparing board-side and PC-side timestamps over 2–90 s to estimate the relative clock rate in ppm, and testing
             whether a fixed transmission-delay compensation holds across measurement durations.</li>
+          <li>Locked the LMK04828 clock cleaner of an RFSoC 4x2 (PYNQ) to an external 10 MHz reference on CLK_IN, the
+            frequency-synchronization step for multi-board operation; PLL1 lock follows the reference on and off.</li>
           <li>Working toward a PC-as-master architecture that estimates and separately compensates the frequency offsets of two
             Ethernet-connected RFSoC boards.</li>
         </ul>
