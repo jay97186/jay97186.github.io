@@ -16,6 +16,7 @@
       <a class="brand" href="#top">Kai-Chieh Lin</a>
       <nav>
         <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
         <a href="#publication">Publication</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
@@ -305,6 +306,105 @@
         <p class="meta">Control systems lab · Fall 2024</p>
         <h3>Airflow Levitation with PID Control</h3>
         <p>Designed and tuned a PID controller that regulates the height of a levitating ping-pong ball through fan speed.</p>
+      </article>
+    </section>
+
+    <!-- ============ RESEARCH PROGRESS ============ -->
+    <section id="research" class="wrap section">
+      <h2 class="reveal">Research Progress</h2>
+      <article class="card research-intro reveal">
+        <div class="badges"><span class="b-emb">Embedded</span><span class="b-now">Ongoing research</span></div>
+        <p class="meta">NUS research project · Aug 2026 – present · Updated 30 Nov 2026</p>
+        <h3>High-Precision Synchronization for Distributed SDR Systems</h3>
+        <p>Distributed radar and SDR nodes each run on their own oscillator, so they disagree on time (clock bias), drift
+          apart in rate (clock drift), and start their RF carriers at different phases. The goal is to bring RFSoC boards into
+          one common frequency, time and phase reference, following the split used by White Rabbit and Ettus AN-882.</p>
+        <div class="sync-steps">
+          <div class="sync-step">
+            <span class="step-n">1</span>
+            <div><b>Frequency</b><small>Same clock rate</small></div>
+            <span class="state partial">Single board locked</span>
+          </div>
+          <div class="sync-step">
+            <span class="step-n">2</span>
+            <div><b>Time</b><small>Same time counter</small></div>
+            <span class="state partial">Software PTP working</span>
+          </div>
+          <div class="sync-step">
+            <span class="step-n">3</span>
+            <div><b>Phase</b><small>Aligned RF carriers</small></div>
+            <span class="state next">Next</span>
+          </div>
+        </div>
+      </article>
+
+      <ol class="timeline reveal" aria-label="Research milestones">
+        <li class="now">
+          <span class="t-date">Nov 2026</span>
+          <div>
+            <h4>External 10 MHz reference on the RFSoC 4x2</h4>
+            <p>Brought up an RFSoC 4x2 under PYNQ and switched its LMK04828 clock cleaner from the on-board 10 MHz to the
+              CLK_IN input, after checking the input network and slew requirement from the schematic. The PLL1 lock follows the
+              external reference on and off.</p>
+          </div>
+        </li>
+        <li>
+          <span class="t-date">Nov 2026</span>
+          <div>
+            <h4>Survey: White Rabbit and Ettus AN-882</h4>
+            <p>Studied how both split synchronization into a shared frequency reference, a shared time pulse and a phase
+              calibration with a common tone, and mapped each step onto RFSoC hardware.</p>
+          </div>
+        </li>
+        <li>
+          <span class="t-date">Nov 2026</span>
+          <div>
+            <h4>Time synchronization with linuxptp</h4>
+            <p>Locked the ZCU111 system clock to a PC master with ptp4l (IEEE 1588). Software timestamps limit it to the
+              microsecond level; hardware timestamps are the path to nanoseconds.</p>
+          </div>
+        </li>
+        <li>
+          <span class="t-date">Oct 2026</span>
+          <div>
+            <h4>Clock drift between a ZCU111 and a PC</h4>
+            <p>Estimated the relative clock rate from board-side and PC-side timestamps over Ethernet, and tested whether one
+              fixed delay compensation holds across measurement durations.</p>
+          </div>
+        </li>
+        <li>
+          <span class="t-date">Oct 2026</span>
+          <div>
+            <h4>ZCU111 bring-up and DAC-to-ADC loopback</h4>
+            <p>Generated single tones on the RF-DAC and received them on the RF-ADC to confirm the data-converter chain.</p>
+          </div>
+        </li>
+        <li>
+          <span class="t-date">Sep – Oct 2026</span>
+          <div>
+            <h4>FFT on FPGA and drift-compensation prototype</h4>
+            <p>Ran a 256-point FFT on a Kria KV260 with AXI-Stream FIFO transfers, then extended it to a two-node clock-drift
+              simulation with bidirectional transmission.</p>
+          </div>
+        </li>
+        <li>
+          <span class="t-date">Sep 2026</span>
+          <div>
+            <h4>Literature survey and simulation</h4>
+            <p>Reproduced in Python a distributed-radar method that estimates relative clock drift from broadcast single
+              tones, then corrects clock bias and carrier phase.</p>
+          </div>
+        </li>
+      </ol>
+
+      <article class="card next-steps reveal">
+        <h4>Next</h4>
+        <ul class="points">
+          <li>Verify the reference lock on a spectrum analyzer by offsetting the 10 MHz by 1 ppm.</li>
+          <li>Feed one 10 MHz reference to two boards and compare tone drift with and without it.</li>
+          <li>Measure and correct the phase between two ADC channels with a common tone.</li>
+          <li>Align time across boards with a PPS input handled in programmable logic.</li>
+        </ul>
       </article>
     </section>
 
